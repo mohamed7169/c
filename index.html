@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>City Bag | متجر الشنط</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--card:#fff;--ink:#0d1b4c;--mute:#5b6485;--brand:#0d1b4c;--accent:#e3a82b;--line:#e3e8f5;--on-brand:#fff;--btn:#1e4fd6;--on-btn:#fff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+
+:root[data-theme="dark"]{--bg:#0d2780;--card:#081a5c;--ink:#fff;--mute:#c5d3ff;--brand:#06124a;--line:#22429c;--on-brand:#fff;--btn:#9cb8ff;--on-btn:#06124a;color-scheme:dark}
+:root[data-theme="dark"] .card .img,:root[data-theme="dark"] .mimg{background:#eaf0ff}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Cairo',Tahoma,sans-serif;line-height:1.7}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:var(--bg);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px;padding:10px 5%}
+.logo{display:flex;flex-direction:column;align-items:center;gap:2px;line-height:1;color:var(--ink);text-decoration:none;--g1:#5b94ff;--g2:#0d1b4c}
+.logo .mk{width:38px;height:38px}
+.logo .nm{display:flex;align-items:center;gap:5px;font-size:.6rem;font-weight:700;letter-spacing:.34em;text-transform:uppercase;background:linear-gradient(90deg,var(--g1),var(--g2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.logo .nm::before,.logo .nm::after{content:"";width:9px;height:1.5px;background:linear-gradient(90deg,var(--g1),var(--g2))}
+.logo .nm::before{margin-inline-end:.34em}
+:root[data-theme="dark"] .logo{--g1:#fff;--g2:#5b94ff}
+#q{flex:1;min-width:0;padding:9px 14px;border:1px solid var(--line);border-radius:30px;background:var(--card);color:var(--ink);font:inherit}
+.cartbtn{background:var(--btn);color:var(--on-btn);border:0;border-radius:30px;padding:8px 16px;font-weight:600}
+.hero{padding:56px 5% 40px;display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center;max-width:1200px;margin:auto}
+.hero h1{font-size:clamp(2rem,5vw,3.4rem);line-height:1.25;margin:0 0 14px;font-weight:800}
+.hero p{color:var(--mute);max-width:46ch;margin:0 0 22px}
+.cta{display:inline-block;background:var(--btn);color:var(--on-btn);text-decoration:none;font-weight:800;padding:12px 28px;border-radius:30px}
+.hero .art{background:radial-gradient(circle at 30% 20%,#1e4fd6,#0d1b4c 72%);border-radius:40px 40px 120px 40px;padding:30px;display:grid;place-items:center}
+.hero .art svg{width:80%;max-width:300px}
+nav.tabs{display:flex;gap:8px;overflow-x:auto;padding:10px 5%;max-width:1200px;margin:auto}
+.tab{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 18px;border-radius:30px;font-weight:600}
+.tab[aria-pressed="true"]{background:var(--btn);color:var(--on-btn);border-color:var(--btn)}
+main{max-width:1200px;margin:auto;padding:10px 5% 50px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.card .img{display:grid;place-items:center;padding:18px;background:color-mix(in srgb,var(--c) 14%,var(--card))}
+.card .img svg{width:62%;max-width:150px}
+.card .info{padding:14px;display:flex;flex-direction:column;gap:4px;flex:1}
+.card h3{margin:0;font-size:1rem}
+.cat{color:var(--mute);font-size:.82rem}
+.price{font-weight:800;font-size:1.1rem;margin-top:auto;padding-top:6px}
+.add{margin-top:8px;background:var(--btn);color:var(--on-btn);border:0;border-radius:12px;padding:8px;font-weight:600}
+.empty{padding:40px 0;text-align:center;color:var(--mute)}
+#drawer{position:fixed;inset:0 auto 0 0;width:min(380px,100%);background:var(--card);z-index:30;transform:translateX(-105%);transition:transform .25s;display:flex;flex-direction:column;box-shadow:0 0 40px #0005;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+#drawer.open{transform:none}
+#shade{position:fixed;inset:0;background:#0007;z-index:20;display:none}
+#shade.on{display:block}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line)}
+.dh h2{margin:0;font-size:1.2rem}
+.x{background:none;border:0;color:var(--ink);font-size:1.6rem}
+#items{flex:1;overflow:auto;padding:10px 18px}
+.row{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.row .t{flex:1}
+.row .t b{display:block;font-size:.95rem}
+.qty{display:flex;align-items:center;gap:6px}
+.qty button{width:28px;height:28px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.df{padding:16px 18px;border-top:1px solid var(--line)}
+.tot{display:flex;justify-content:space-between;font-weight:800;font-size:1.1rem;margin-bottom:10px}
+.buy{width:100%;background:var(--btn);color:var(--on-btn);border:0;border-radius:14px;padding:12px;font-weight:800;font-size:1rem}
+footer{background:var(--brand);color:var(--on-brand);padding:30px 5%;text-align:center}
+footer p{margin:4px 0;opacity:.9}
+#toast{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 22px;border-radius:30px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:40}
+#toast.on{opacity:1}
+@media(max-width:720px){.hero{grid-template-columns:1fr;padding-top:30px}.hero .art{order:-1;border-radius:30px}}
+.mq{background:var(--brand);color:var(--on-brand);overflow:hidden;font-weight:600;font-size:.9rem;padding:6px 0}
+.mq div{display:flex;width:max-content;animation:mq 30s linear infinite;white-space:nowrap}
+.mq span{padding:0 24px}
+@keyframes mq{to{transform:translateX(50%)}}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}}
+@keyframes float{50%{transform:translateY(-14px) rotate(4deg)}}
+@keyframes pop{40%{transform:scale(1.6)}}
+@keyframes bump{40%{transform:scale(1.18)}}
+@keyframes zoom{from{opacity:0;transform:scale(.92) translateY(20px)}}
+.hero>div:first-child>*{animation:rise .8s backwards}
+.hero>div:first-child>p{animation-delay:.2s}
+.hero>div:first-child>a{animation-delay:.35s}
+.hero .art{animation:zoom .9s backwards}
+.hero .art svg{animation:float 5s ease-in-out infinite}
+.cta{transition:transform .2s,box-shadow .2s}.cta:hover{transform:translateY(-3px);box-shadow:0 8px 20px #1e4fd666}
+.cartbtn.bump{animation:bump .4s}
+.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;max-width:1200px;margin:auto;padding:4px 5% 10px}
+.bar select{padding:8px 14px;border:1px solid var(--line);border-radius:30px;background:var(--card);color:var(--ink);font:inherit}
+.card,.rv{opacity:0}
+.card.in,.rv.in{opacity:1;animation:rise .55s backwards;animation-delay:calc(var(--i,0)*70ms)}
+.card{position:relative;cursor:pointer;transition:transform .25s,box-shadow .25s}
+.card:hover{transform:translateY(-6px);box-shadow:0 14px 28px #0002}
+.card .img svg{transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.card:hover .img svg{transform:rotate(-6deg) scale(1.1)}
+.add{transition:transform .15s,background .2s}.add:active{transform:scale(.94)}
+.badge{position:absolute;top:10px;right:10px;background:#0d1b4c;color:#f0cf8a;font-size:.78rem;font-weight:800;padding:2px 10px;border-radius:20px;z-index:1}
+.heart{position:absolute;top:8px;left:8px;z-index:1;border:0;background:var(--card);color:var(--mute);width:34px;height:34px;border-radius:50%;font-size:1.1rem;box-shadow:0 2px 8px #0002}
+.heart.on{color:#e0245e;animation:pop .35s}
+.price s{font-weight:400;font-size:.85rem;margin-inline-start:6px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px;max-width:1200px;margin:0 auto 40px;padding:0 5%;text-align:center}
+.stats div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.stats b{display:block;font-size:2rem;color:var(--btn);font-weight:800}
+.stats span{color:var(--mute)}
+.modal{position:fixed;inset:0;background:#0009;z-index:50;display:grid;place-items:center;padding:16px}
+.modal[hidden]{display:none}
+.mbox{position:relative;background:var(--card);border-radius:24px;max-width:760px;width:100%;display:grid;grid-template-columns:1fr 1fr;overflow:hidden;animation:zoom .35s}
+.mimg{display:grid;place-items:center;padding:24px;background:color-mix(in srgb,var(--c) 16%,var(--card));perspective:600px}
+.mimg svg{width:75%;transition:transform .15s}
+.mbody{padding:28px 22px;display:flex;flex-direction:column;gap:8px}
+.mbody h2{margin:0}
+.mx{position:absolute;top:6px;left:12px;z-index:2}
+.qty.big{margin:8px 0}
+.ship{font-size:.85rem;margin-bottom:10px}
+.ship i{display:block;height:8px;border-radius:8px;background:var(--line);overflow:hidden;margin-top:4px}
+.ship b{display:block;height:100%;width:0;background:var(--accent);transition:width .5s}
+.tbtn{flex:none;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:1.15rem;transition:transform .4s}
+.tbtn:active{transform:rotate(200deg) scale(.88)}
+body,header,#drawer,.tab,.stats div,#q{transition:background-color .3s,color .3s,border-color .3s}
+.sec{max-width:1200px;margin:0 auto 40px;padding:0 5%}
+.sec h2{font-size:1.6rem;margin:0 0 16px}
+.rvs{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.rvc{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.rvc p{margin:6px 0;color:var(--mute)}
+.stars{color:var(--accent);font-size:.85rem;letter-spacing:1px}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:10px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:1.3rem;line-height:1;transition:transform .25s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{margin:8px 0 0;color:var(--mute)}
+.wa{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom,0px));inset-inline-end:18px;width:54px;height:54px;border-radius:50%;background:var(--btn);color:var(--on-btn);display:grid;place-items:center;font-size:1.5rem;text-decoration:none;box-shadow:0 6px 18px #0004;z-index:15;animation:pop .6s 1s backwards;transition:transform .2s}
+.wa:hover{transform:scale(1.1)}
+.co{display:block;max-width:480px;max-height:92vh;overflow:auto;padding:22px}
+.co h2{margin:0 0 12px}
+.co label{display:block;font-weight:600;font-size:.9rem;margin-bottom:10px}
+.co input,.co select,.co textarea{display:block;width:100%;margin-top:4px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:inherit}
+.cosum{border-top:1px solid var(--line);margin:10px 0;padding-top:8px}
+.cos{display:flex;justify-content:space-between;gap:10px;padding:3px 0;font-size:.92rem}
+.tot2{font-weight:800;font-size:1.05rem}
+.err{color:#e5484d;min-height:1.2em;margin:4px 0}
+.oid{font-size:1.4rem;font-weight:800;color:var(--btn)}
+a.buy{display:block;text-align:center;text-decoration:none}
+#lang{font-size:.85rem;font-weight:800}
+@keyframes mqL{to{transform:translateX(-50%)}}
+[dir="ltr"] .mq div{animation-name:mqL}
+@media(max-width:720px){.mbox{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.card,.rv{opacity:1}}
+</style>
+</head>
+<body>
+<div class="mq" aria-hidden="true"><div><span>🚚 شحن مجاني فوق 1500 ج.م</span><span>💵 الدفع عند الاستلام</span><span>🔁 استبدال خلال 14 يوم</span><span>🔥 خصم 20% على منتجات مختارة</span><span>🚚 شحن مجاني فوق 1500 ج.م</span><span>💵 الدفع عند الاستلام</span><span>🔁 استبدال خلال 14 يوم</span><span>🔥 خصم 20% على منتجات مختارة</span></div></div>
+<header>
+  <a class="logo" href="#" aria-label="City Bag" title="City Bag"><svg class="mk" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="lg" gradientUnits="userSpaceOnUse" x1="6" y1="6" x2="42" y2="42"><stop offset="0" style="stop-color:var(--g1)"/><stop offset="1" style="stop-color:var(--g2)"/></linearGradient></defs><circle cx="24" cy="24" r="21.5" fill="none" stroke="url(#lg)" stroke-width="2.5"/><path d="M32.9 16A12 12 0 1 0 32.9 32" fill="none" stroke="url(#lg)" stroke-width="5.5" stroke-linecap="round"/><circle cx="33.4" cy="24" r="2.3" fill="#e3a82b"/></svg><span class="nm" dir="ltr">City Bag</span></a>
+  <input id="q" type="search" placeholder="ابحث عن شنطة…" aria-label="بحث">
+  <button class="tbtn" id="lang" aria-label="Language">EN</button>
+  <button class="tbtn" id="theme" aria-label="الوضع الليلي">🌙</button>
+  <button class="cartbtn" id="openCart">السلة (<span id="cnt">0</span>)</button>
+</header>
+
+<section class="hero">
+  <div>
+    <h1>شنطة لكل يوم، ولكل رحلة</h1>
+    <p>شنط شبابية وبناتي وسفر وأطفال ولابتوب، بخامات قوية وأسعار مناسبة وشحن لكل المحافظات.</p>
+    <a class="cta" href="#shop">تسوق الآن</a>
+  </div>
+  <div class="art" id="heroArt"></div>
+</section>
+
+<nav class="tabs" id="tabs" aria-label="الأقسام"></nav>
+<div class="bar"><select id="sort" aria-label="ترتيب"><option value="">الترتيب الافتراضي</option><option value="lo">الأرخص أولًا</option><option value="hi">الأغلى أولًا</option></select><button class="tab" id="favTog" aria-pressed="false">♥ المفضلة (<span id="fc">0</span>)</button><span class="cat" id="rc"></span></div>
+<main id="shop"><div class="grid" id="grid"></div></main>
+
+<section class="stats"><div class="rv" style="--i:0"><b data-n="5000">0</b><span>عميل سعيد</span></div><div class="rv" style="--i:1"><b data-n="27">0</b><span>محافظة نشحنلها</span></div><div class="rv" style="--i:2"><b data-n="14">0</b><span>يوم استبدال</span></div><div class="rv" style="--i:3"><b data-n="6">0</b><span>شهور ضمان</span></div></section>
+<section class="sec" id="reviews"><h2 id="rvT"></h2><div class="rvs" id="rvs"></div></section>
+<section class="sec" id="faq"><h2 id="fqT"></h2><div id="fqs"></div></section>
+<a class="wa" id="wa" href="#" target="_blank" rel="noopener" aria-label="WhatsApp">💬</a>
+<footer>
+  <p><b>City Bag</b> — الدفع عند الاستلام · الاستبدال خلال 14 يوم</p>
+  <p>واتساب: 01025854441</p>
+</footer>
+
+<div class="modal" id="co" role="dialog" aria-modal="true" hidden><div class="mbox co"><button class="x mx" id="cox" type="button" aria-label="Close">×</button><form id="cof" novalidate></form></div></div>
+<div class="modal" id="modal" role="dialog" aria-modal="true" hidden><div class="mbox"><button class="x mx" id="mx" aria-label="إغلاق">×</button><div class="mimg" id="mimg"></div><div class="mbody" id="mbody"></div></div></div>
+<div id="shade"></div>
+<aside id="drawer" aria-label="سلة المشتريات">
+  <div class="dh"><h2>سلة المشتريات</h2><button class="x" id="closeCart" aria-label="إغلاق">×</button></div>
+  <div id="items"></div>
+  <div class="df">
+    <div class="ship"><span id="shipT"></span><i><b id="shipB"></b></i></div>
+    <div class="tot"><span>الإجمالي</span><span id="total">0 ج.م</span></div>
+    <button class="buy" id="buy">أكمل الطلب عبر واتساب</button>
+  </div>
+</aside>
+<div id="toast" role="status"></div>
+
+<script>
+const WHATSAPP = "201025854441"; // رقم الواتساب بالصيغة الدولية بدون +
+const ORDER_ENDPOINT = ""; // اختياري: رابط خدمة تستقبل الطلبات (Google Apps Script / Formspree) بعد رفع الموقع على استضافتك
+const CATS = ["الكل","شبابي","بناتي","سفر","أطفال","لابتوب"];
+const P = [
+ {id:1,n:"باك باك كاجوال",c:"شبابي",p:450,col:"#1e4fd6",t:"back"},
+ {id:2,n:"شنطة كروس سبورت",c:"شبابي",p:320,col:"#0d1b4c",t:"cross"},
+ {id:3,n:"باك باك جامعة",c:"شبابي",p:520,col:"#3b6df0",t:"back"},
+ {id:4,n:"شنطة يد كلاسيك",c:"بناتي",p:650,col:"#6f95f5",t:"hand"},
+ {id:5,n:"شنطة كتف جلد",c:"بناتي",p:780,col:"#1e4fd6",t:"hand"},
+ {id:6,n:"ميني كروس",c:"بناتي",p:390,col:"#8fb0ff",t:"cross"},
+ {id:7,n:"شنطة سفر كبيرة",c:"سفر",p:1450,col:"#0d1b4c",t:"trav"},
+ {id:8,n:"شنطة سفر كابينة",c:"سفر",p:1190,col:"#3b6df0",t:"trav"},
+ {id:9,n:"دافل بيج رياضي",c:"سفر",p:690,col:"#1e4fd6",t:"duf"},
+ {id:10,n:"شنطة مدرسية كرتون",c:"أطفال",p:380,col:"#6f95f5",t:"back"},
+ {id:11,n:"شنطة أطفال دبدوب",c:"أطفال",p:290,col:"#3b6df0",t:"back"},
+ {id:12,n:"لانش باج أطفال",c:"أطفال",p:180,col:"#8fb0ff",t:"cross"},
+ {id:13,n:"شنطة لابتوب 15.6",c:"لابتوب",p:720,col:"#0d1b4c",t:"lap"},
+ {id:14,n:"باك باك لابتوب ضد الماء",c:"لابتوب",p:890,col:"#1e4fd6",t:"back"},
+ {id:15,n:"حقيبة لابتوب ساعي",c:"لابتوب",p:810,col:"#3b6df0",t:"lap"},
+ {id:16,n:"باك باك رياضي خفيف",c:"شبابي",p:390,col:"#3b6df0",t:"back"},
+ {id:17,n:"شنطة كتف مسنجر",c:"شبابي",p:360,col:"#0d1b4c",t:"cross"},
+ {id:18,n:"باك باك ريترو",c:"شبابي",p:480,col:"#6f95f5",t:"back"},
+ {id:19,n:"شنطة وسط",c:"شبابي",p:210,col:"#1e4fd6",t:"cross"},
+ {id:20,n:"شنطة توت كبيرة",c:"بناتي",p:590,col:"#8fb0ff",t:"hand"},
+ {id:21,n:"شنطة سهرة صغيرة",c:"بناتي",p:340,col:"#0d1b4c",t:"cross"},
+ {id:22,n:"باك باك بناتي أنيق",c:"بناتي",p:470,col:"#6f95f5",t:"back"},
+ {id:23,n:"شنطة يد جلد صناعي",c:"بناتي",p:710,col:"#1e4fd6",t:"hand"},
+ {id:24,n:"طقم شنط سفر 3 قطع",c:"سفر",p:2650,col:"#0d1b4c",t:"trav"},
+ {id:25,n:"شنطة سفر متوسطة",c:"سفر",p:1290,col:"#3b6df0",t:"trav"},
+ {id:26,n:"شنطة ظهر للسفر",c:"سفر",p:760,col:"#1e4fd6",t:"back"},
+ {id:27,n:"دافل جلد",c:"سفر",p:980,col:"#6f95f5",t:"duf"},
+ {id:28,n:"شنطة روضة صغيرة",c:"أطفال",p:240,col:"#8fb0ff",t:"back"},
+ {id:29,n:"باك باك أطفال مضيء",c:"أطفال",p:420,col:"#3b6df0",t:"back"},
+ {id:30,n:"حقيبة أدوات مدرسية",c:"أطفال",p:130,col:"#1e4fd6",t:"cross"},
+ {id:31,n:"شنطة أطفال بجناح",c:"أطفال",p:310,col:"#6f95f5",t:"back"},
+ {id:32,n:"باك باك لابتوب 17 بوصة",c:"لابتوب",p:960,col:"#0d1b4c",t:"back"},
+ {id:33,n:"حقيبة لابتوب نحيفة",c:"لابتوب",p:640,col:"#3b6df0",t:"lap"},
+ {id:34,n:"شنطة لابتوب بعجل",c:"لابتوب",p:1350,col:"#1e4fd6",t:"trav"},
+ {id:35,n:"جراب لابتوب 14 بوصة",c:"لابتوب",p:260,col:"#8fb0ff",t:"lap"},
+ {id:36,n:"باك باك مضاد للسرقة",c:"شبابي",p:620,col:"#0d1b4c",t:"back"},
+ {id:37,n:"شنطة كتف صغيرة للشباب",c:"شبابي",p:280,col:"#6f95f5",t:"cross"},
+ {id:38,n:"دافل جيم",c:"شبابي",p:540,col:"#1e4fd6",t:"duf"},
+ {id:39,n:"باك باك ستريت",c:"شبابي",p:450,col:"#3b6df0",t:"back"},
+ {id:40,n:"كروس بادي",c:"شبابي",p:330,col:"#8fb0ff",t:"cross"},
+ {id:41,n:"شنطة كتف مبطنة",c:"بناتي",p:520,col:"#3b6df0",t:"hand"},
+ {id:42,n:"باك باك ميني بناتي",c:"بناتي",p:380,col:"#8fb0ff",t:"back"},
+ {id:43,n:"شنطة يد صغيرة بسلسلة",c:"بناتي",p:450,col:"#0d1b4c",t:"hand"},
+ {id:44,n:"شنطة كروس جلد",c:"بناتي",p:610,col:"#1e4fd6",t:"cross"},
+ {id:45,n:"شنطة عمل نسائية",c:"بناتي",p:840,col:"#6f95f5",t:"hand"},
+ {id:46,n:"شنطة سفر قماش مقاوم",c:"سفر",p:1090,col:"#1e4fd6",t:"trav"},
+ {id:47,n:"شنطة كابينة صلبة",c:"سفر",p:1390,col:"#0d1b4c",t:"trav"},
+ {id:48,n:"دافل سفر قابل للطي",c:"سفر",p:520,col:"#3b6df0",t:"duf"},
+ {id:49,n:"منظم مستلزمات السفر",c:"سفر",p:190,col:"#8fb0ff",t:"cross"},
+ {id:50,n:"باك باك رحلات 45 لتر",c:"سفر",p:1150,col:"#6f95f5",t:"back"},
+ {id:51,n:"شنطة أطفال ديناصور",c:"أطفال",p:330,col:"#1e4fd6",t:"back"},
+ {id:52,n:"شنطة أطفال فراشة",c:"أطفال",p:320,col:"#8fb0ff",t:"back"},
+ {id:53,n:"شنطة مدرسية بعجل",c:"أطفال",p:780,col:"#3b6df0",t:"trav"},
+ {id:54,n:"لانش بوكس مع حقيبة",c:"أطفال",p:220,col:"#6f95f5",t:"cross"},
+ {id:55,n:"شنطة حضانة",c:"أطفال",p:260,col:"#0d1b4c",t:"back"},
+ {id:56,n:"حقيبة لابتوب جلد",c:"لابتوب",p:1180,col:"#0d1b4c",t:"lap"},
+ {id:57,n:"باك باك لابتوب للسفر",c:"لابتوب",p:1020,col:"#3b6df0",t:"back"},
+ {id:58,n:"شنطة لابتوب 13 بوصة",c:"لابتوب",p:580,col:"#6f95f5",t:"lap"},
+ {id:59,n:"باك باك لابتوب مع USB",c:"لابتوب",p:840,col:"#1e4fd6",t:"back"},
+ {id:60,n:"حقيبة أعمال للابتوب",c:"لابتوب",p:990,col:"#8fb0ff",t:"lap"},
+ {id:61,n:"باك باك كاجوال خفيف",c:"شبابي",p:340,col:"#1e4fd6",t:"back"},
+ {id:62,n:"شنطة كروس ميني",c:"شبابي",p:240,col:"#0d1b4c",t:"cross"},
+ {id:63,n:"باك باك جامعة كبير",c:"شبابي",p:580,col:"#3b6df0",t:"back"},
+ {id:64,n:"شنطة كتف قماش",c:"شبابي",p:300,col:"#6f95f5",t:"cross"},
+ {id:65,n:"دافل رياضي صغير",c:"شبابي",p:420,col:"#8fb0ff",t:"duf"},
+ {id:66,n:"باك باك مقاوم للمياه",c:"شبابي",p:560,col:"#1e4fd6",t:"back"},
+ {id:67,n:"واست باج رياضي",c:"شبابي",p:190,col:"#0d1b4c",t:"cross"},
+ {id:68,n:"باك باك دراسة وسفر",c:"شبابي",p:610,col:"#3b6df0",t:"back"},
+ {id:69,n:"شنطة كتف كلاسيك",c:"بناتي",p:560,col:"#6f95f5",t:"hand"},
+ {id:70,n:"كروس ملون",c:"بناتي",p:360,col:"#8fb0ff",t:"cross"},
+ {id:71,n:"باك باك جلد صناعي",c:"بناتي",p:520,col:"#1e4fd6",t:"back"},
+ {id:72,n:"شنطة يد مستطيلة",c:"بناتي",p:480,col:"#0d1b4c",t:"hand"},
+ {id:73,n:"شنطة سهرة بسلسلة",c:"بناتي",p:410,col:"#3b6df0",t:"cross"},
+ {id:74,n:"شنطة توت قماش",c:"بناتي",p:290,col:"#6f95f5",t:"hand"},
+ {id:75,n:"شنطة هوبو",c:"بناتي",p:640,col:"#1e4fd6",t:"hand"},
+ {id:76,n:"شنطة كتف صغيرة",c:"بناتي",p:380,col:"#8fb0ff",t:"hand"},
+ {id:77,n:"شنطة سفر كبيرة بعجل",c:"سفر",p:1590,col:"#0d1b4c",t:"trav"},
+ {id:78,n:"شنطة كابينة خفيفة",c:"سفر",p:1090,col:"#3b6df0",t:"trav"},
+ {id:79,n:"دافل سفر كبير",c:"سفر",p:640,col:"#1e4fd6",t:"duf"},
+ {id:80,n:"باك باك سفر 40 لتر",c:"سفر",p:890,col:"#6f95f5",t:"back"},
+ {id:81,n:"حقيبة مستلزمات شخصية",c:"سفر",p:150,col:"#8fb0ff",t:"cross"},
+ {id:82,n:"طقم شنط سفر قطعتين",c:"سفر",p:1890,col:"#0d1b4c",t:"trav"},
+ {id:83,n:"شنطة سفر قماش",c:"سفر",p:790,col:"#3b6df0",t:"trav"},
+ {id:84,n:"دافل رحلات خفيف",c:"سفر",p:450,col:"#1e4fd6",t:"duf"},
+ {id:85,n:"شنطة أطفال سيارات",c:"أطفال",p:310,col:"#1e4fd6",t:"back"},
+ {id:86,n:"شنطة أطفال نجوم",c:"أطفال",p:300,col:"#0d1b4c",t:"back"},
+ {id:87,n:"باك باك مدرسي ابتدائي",c:"أطفال",p:520,col:"#3b6df0",t:"back"},
+ {id:88,n:"شنطة غداء معزولة",c:"أطفال",p:200,col:"#6f95f5",t:"cross"},
+ {id:89,n:"شنطة أطفال أرنب",c:"أطفال",p:290,col:"#8fb0ff",t:"back"},
+ {id:90,n:"حقيبة رسم وألوان",c:"أطفال",p:170,col:"#1e4fd6",t:"cross"},
+ {id:91,n:"باك باك مدرسي إعدادي",c:"أطفال",p:590,col:"#0d1b4c",t:"back"},
+ {id:92,n:"شنطة أطفال روبوت",c:"أطفال",p:340,col:"#3b6df0",t:"back"},
+ {id:93,n:"حقيبة لابتوب 15 بوصة ضد الصدمات",c:"لابتوب",p:760,col:"#1e4fd6",t:"lap"},
+ {id:94,n:"باك باك لابتوب جامعي",c:"لابتوب",p:690,col:"#6f95f5",t:"back"},
+ {id:95,n:"شنطة لابتوب كتف",c:"لابتوب",p:570,col:"#0d1b4c",t:"lap"},
+ {id:96,n:"جراب لابتوب 15.6 بوصة",c:"لابتوب",p:290,col:"#8fb0ff",t:"lap"},
+ {id:97,n:"حقيبة لابتوب مع عجل",c:"لابتوب",p:1490,col:"#3b6df0",t:"trav"},
+ {id:98,n:"باك باك لابتوب مضاد للسرقة",c:"لابتوب",p:910,col:"#1e4fd6",t:"back"},
+ {id:99,n:"حقيبة لابتوب جلد طبيعي",c:"لابتوب",p:1450,col:"#0d1b4c",t:"lap"},
+ {id:100,n:"حقيبة أجهزة وملحقات",c:"لابتوب",p:230,col:"#6f95f5",t:"cross"}
+];
+function bag(t,c){
+ const d="#0003";
+ const S={
+  back:`<rect x="30" y="30" width="100" height="120" rx="34" fill="${c}"/><rect x="48" y="96" width="64" height="40" rx="10" fill="${d}"/><path d="M62 30v-8a18 18 0 0 1 36 0v8" fill="none" stroke="${c}" stroke-width="7"/>`,
+  cross:`<path d="M20 20Q80 -10 140 20" fill="none" stroke="${c}" stroke-width="6"/><rect x="28" y="52" width="104" height="80" rx="16" fill="${c}"/><path d="M28 82h104" stroke="${d}" stroke-width="6"/><circle cx="80" cy="82" r="8" fill="#e3a82b"/>`,
+  hand:`<path d="M50 62v-12a30 30 0 0 1 60 0v12" fill="none" stroke="${c}" stroke-width="7"/><path d="M26 62h108l10 76a8 8 0 0 1-8 9H24a8 8 0 0 1-8-9z" fill="${c}"/><rect x="68" y="76" width="24" height="14" rx="4" fill="#e3a82b"/>`,
+  trav:`<rect x="40" y="38" width="80" height="108" rx="14" fill="${c}"/><path d="M62 38v-14h36v14" fill="none" stroke="${c}" stroke-width="7"/><path d="M62 54v76M80 54v76M98 54v76" stroke="${d}" stroke-width="5"/><circle cx="56" cy="152" r="6" fill="#333"/><circle cx="104" cy="152" r="6" fill="#333"/>`,
+  duf:`<path d="M44 60Q80 20 116 60" fill="none" stroke="${c}" stroke-width="7"/><rect x="14" y="60" width="132" height="62" rx="30" fill="${c}"/><path d="M14 91h132" stroke="${d}" stroke-width="5"/><rect x="62" y="82" width="36" height="18" rx="6" fill="#e3a82b"/>`,
+  lap:`<path d="M52 44a28 24 0 0 1 56 0" fill="none" stroke="${c}" stroke-width="7"/><rect x="18" y="44" width="124" height="92" rx="12" fill="${c}"/><rect x="30" y="86" width="100" height="38" rx="8" fill="${d}"/><rect x="66" y="64" width="28" height="8" rx="4" fill="#e3a82b"/>`
+ };
+ return `<svg viewBox="0 0 160 160" aria-hidden="true">${S[t]}</svg>`;
+}
+let L="ar";try{L=localStorage.getItem("lang")||"ar"}catch(e){}
+const EN={1:"Casual Backpack",2:"Sport Crossbody",3:"Campus Backpack",4:"Classic Handbag",5:"Leather Shoulder Bag",6:"Mini Crossbody",7:"Large Travel Bag",8:"Cabin Travel Bag",9:"Sports Duffel",10:"Cartoon School Bag",11:"Teddy Kids Bag",12:"Kids Lunch Bag",13:"15.6-inch Laptop Bag",14:"Waterproof Laptop Backpack",15:"Messenger Laptop Bag",16:"Light Sport Backpack",17:"Messenger Crossbody",18:"Retro Backpack",19:"Waist Bag",20:"Large Tote Bag",21:"Mini Evening Bag",22:"Elegant Women's Backpack",23:"Faux Leather Handbag",24:"3-Piece Luggage Set",25:"Medium Travel Bag",26:"Travel Backpack",27:"Leather Duffel",28:"Kindergarten Mini Bag",29:"Light-Up Kids Backpack",30:"School Pencil Case",31:"Winged Kids Backpack",32:"17-inch Laptop Backpack",33:"Slim Laptop Bag",34:"Rolling Laptop Bag",35:"14-inch Laptop Sleeve",36:"Anti-Theft Backpack",37:"Small Youth Shoulder Bag",38:"Gym Duffel",39:"Street Backpack",40:"Body Crossbody",41:"Padded Shoulder Bag",42:"Mini Women's Backpack",43:"Small Chain Handbag",44:"Leather Crossbody",45:"Women's Work Bag",46:"Durable Fabric Travel Bag",47:"Hard Cabin Bag",48:"Foldable Travel Duffel",49:"Travel Organizer",50:"45L Trekking Backpack",51:"Dinosaur Kids Bag",52:"Butterfly Kids Bag",53:"Rolling School Bag",54:"Lunch Box with Bag",55:"Nursery Bag",56:"Leather Laptop Bag",57:"Travel Laptop Backpack",58:"13-inch Laptop Bag",59:"Laptop Backpack with USB",60:"Business Laptop Bag",61:"Lightweight Casual Backpack",62:"Mini Crossbody",63:"Large College Backpack",64:"Canvas Shoulder Bag",65:"Small Sports Duffel",66:"Water-Resistant Backpack",67:"Sports Waist Bag",68:"Study & Travel Backpack",69:"Classic Shoulder Bag",70:"Colorful Crossbody",71:"Faux Leather Backpack",72:"Rectangular Handbag",73:"Chain Evening Bag",74:"Canvas Tote",75:"Hobo Bag",76:"Small Shoulder Bag",77:"Large Rolling Travel Bag",78:"Light Cabin Bag",79:"Large Travel Duffel",80:"40L Travel Backpack",81:"Toiletry Bag",82:"2-Piece Luggage Set",83:"Fabric Travel Bag",84:"Light Weekend Duffel",85:"Cars Kids Bag",86:"Stars Kids Bag",87:"Primary School Backpack",88:"Insulated Lunch Bag",89:"Bunny Kids Bag",90:"Art Supplies Bag",91:"Middle School Backpack",92:"Robot Kids Bag",93:"15-inch Shockproof Laptop Bag",94:"College Laptop Backpack",95:"Shoulder Laptop Bag",96:"15.6-inch Laptop Sleeve",97:"Rolling Laptop Case",98:"Anti-Theft Laptop Backpack",99:"Genuine Leather Laptop Bag",100:"Tech Accessories Bag"};
+const CATEN={"الكل":"All","شبابي":"Youth","بناتي":"Women","سفر":"Travel","أطفال":"Kids","لابتوب":"Laptop"};
+const D={ar:{title:"City Bag | متجر الشنط",mq:["🚚 شحن مجاني فوق 1500 ج.م","💵 الدفع عند الاستلام","🔁 استبدال خلال 14 يوم","🔥 خصم 20% على منتجات مختارة"],search:"ابحث عن شنطة…",h1:"شنطة لكل يوم، ولكل رحلة",p:"شنط شبابية وبناتي وسفر وأطفال ولابتوب، بخامات قوية وأسعار مناسبة وشحن لكل المحافظات.",cta:"تسوق الآن",s0:"الترتيب الافتراضي",s1:"الأرخص أولًا",s2:"الأغلى أولًا",fav:"المفضلة",items:"منتج",off:"خصم 20%",add:"أضف للسلة",empty:"مفيش منتجات مطابقة. جرّب كلمة تانية أو قسم تاني.",cartTitle:"سلة المشتريات",cart:"السلة",total:"الإجمالي",buy:"أكمل الطلب",shipLeft:a=>`فاضل ${a} ويبقى الشحن مجاني`,shipFree:"الشحن مجاني على طلبك 🎉",st:["عميل سعيد","محافظة نشحنلها","يوم استبدال","شهور ضمان"],f1:"الدفع عند الاستلام · الاستبدال خلال 14 يوم",f2:"واتساب: 01025854441",added:"تمت الإضافة للسلة",cartEmpty:"السلة فاضية. أضف شنطة من المتجر.",empty0:"السلة فاضية",order:"طلب جديد من City Bag:",desc:"خامة متينة ومقاومة للخدوش، سوست قوية وجيوب منظمة، وضمان 6 شهور.",day:"الوضع النهاري",night:"الوضع الليلي",close:"إغلاق",langBtn:"EN",coT:"بيانات الطلب",coName:"الاسم",coPhone:"رقم الموبايل",coGov:"المحافظة",coAddr:"العنوان بالتفصيل",coNote:"ملاحظات (اختياري)",coSub:"تأكيد الطلب",coShip:"الشحن",shipFreeS:"مجاني",shipTbd:"يتحدد عند التأكيد",coPay:"الدفع عند الاستلام.",coBad:"اكتب رقم موبايل مصري صحيح (11 رقم).",doneT:"تم تجهيز طلبك",doneP:"فتحنا لك واتساب برسالة الطلب كاملة. اضغط إرسال هناك عشان الطلب يوصلنا ونأكده معاك.",doneBtn:"فتح واتساب وإرسال الطلب",rvT:"آراء العملاء",rv:[{n:"أحمد م.",t:"الشنطة خامتها ممتازة والتوصيل كان سريع."},{n:"سارة ع.",t:"شكلها أحلى من الصور والتشطيب نضيف."},{n:"محمد ح.",t:"شنطة اللابتوب مريحة ومنظمة وجيوبها كتير."},{n:"منى ك.",t:"اشتريت شنطة لبنتي للمدرسة وخاماتها قوية والسوستة ممتازة."},{n:"كريم س.",t:"الباك باك مريح على الضهر حتى مع وزن اللابتوب."},{n:"نورا ه.",t:"الألوان زي الصور بالظبط والتغليف كان شيك."},{n:"يوسف أ.",t:"شنطة السفر واسعة وعجلاتها بتجري بسلاسة."},{n:"هبة ر.",t:"اتعاملت معاهم على واتساب وكانوا متعاونين جدًا."},{n:"عمر ن.",t:"السعر مناسب جدًا مقارنة بالجودة، هأطلب تاني."}],fqT:"أسئلة شائعة",fq:[["هل الشحن لكل المحافظات؟","أيوه، بنشحن لكل المحافظات ومدة التوصيل بتتحدد عند تأكيد الطلب."],["ممكن أستبدل المنتج؟","أيوه، الاستبدال متاح خلال 14 يوم بشرط إن المنتج بحالته."],["إزاي أدفع؟","الدفع عند الاستلام، وبتكمل طلبك على واتساب."],["الشحن بكام؟","الشحن مجاني للطلبات فوق 1500 ج.م."]]},
+en:{title:"City Bag | Bag Store",mq:["🚚 Free shipping over 1500 EGP","💵 Cash on delivery","🔁 14-day exchange","🔥 20% off selected bags"],search:"Search for a bag…",h1:"A bag for every day, every trip",p:"Youth, women's, travel, kids and laptop bags. Strong materials, fair prices and delivery across Egypt.",cta:"Shop now",s0:"Default order",s1:"Lowest price first",s2:"Highest price first",fav:"Favorites",items:"items",off:"20% off",add:"Add to cart",empty:"No matching products. Try another word or category.",cartTitle:"Shopping cart",cart:"Cart",total:"Total",buy:"Checkout",shipLeft:a=>`${a} left for free shipping`,shipFree:"Your order ships free 🎉",st:["Happy customers","Governorates covered","Days to exchange","Months warranty"],f1:"Cash on delivery · 14-day exchange",f2:"WhatsApp: 01025854441",added:"Added to cart",cartEmpty:"Your cart is empty. Add a bag from the store.",empty0:"Your cart is empty",order:"New order from City Bag:",desc:"Durable, scratch-resistant material with strong zippers, organized pockets and a 6-month warranty.",day:"Light mode",night:"Dark mode",close:"Close",langBtn:"ع",coT:"Order details",coName:"Name",coPhone:"Mobile number",coGov:"Governorate",coAddr:"Full address",coNote:"Notes (optional)",coSub:"Confirm order",coShip:"Shipping",shipFreeS:"Free",shipTbd:"Confirmed with your order",coPay:"Cash on delivery.",coBad:"Enter a valid Egyptian mobile number (11 digits).",doneT:"Your order is ready",doneP:"We opened WhatsApp with your full order message. Press send there so the order reaches us and we can confirm it.",doneBtn:"Open WhatsApp and send order",rvT:"Customer reviews",rv:[{n:"Ahmed M.",t:"Great material and the delivery was quick."},{n:"Sara A.",t:"Looks even better than the photos, with clean stitching."},{n:"Mohamed H.",t:"The laptop bag is comfortable and well organized."},{n:"Mona K.",t:"I bought a school bag for my daughter. Strong material and great zippers."},{n:"Karim S.",t:"The backpack stays comfortable even with a heavy laptop."},{n:"Noura H.",t:"The colors match the photos and the packaging looked great."},{n:"Youssef A.",t:"The travel bag is roomy and the wheels roll smoothly."},{n:"Heba R.",t:"Their WhatsApp support was very helpful."},{n:"Omar N.",t:"Great price for the quality. I will order again."}],fqT:"FAQ",fq:[["Do you deliver to all governorates?","Yes, we ship everywhere in Egypt and the delivery time is confirmed with your order."],["Can I exchange a product?","Yes, exchanges are available within 14 days as long as the item is in its original condition."],["How do I pay?","Cash on delivery, and you complete your order on WhatsApp."],["How much is shipping?","Shipping is free on orders over 1500 EGP."]]}};
+const tr=(k,a)=>{const s=D[L][k];return typeof s==="function"?s(a):s};
+const cn=c=>L==="ar"?c:CATEN[c];
+const nm=x=>L==="en"?EN[x.id]:x.n;
+const fmt=n=>n.toLocaleString(L==="ar"?"ar-EG":"en-US")+" "+(L==="ar"?"ج.م":"EGP");
+let cat="الكل",term="",sort="",onlyFav=false,cart={},fav=new Set(),mq=1;
+try{cart=JSON.parse(localStorage.getItem("cart")||"{}");fav=new Set(JSON.parse(localStorage.getItem("fav")||"[]"))}catch(e){}
+const save=()=>{try{localStorage.setItem("cart",JSON.stringify(cart));localStorage.setItem("fav",JSON.stringify([...fav]))}catch(e){}};
+const $=s=>document.querySelector(s);
+
+function tabs(){
+ $("#tabs").innerHTML=CATS.map(c=>`<button class="tab" aria-pressed="${c===cat}" data-c="${c}">${cn(c)}</button>`).join("");
+}
+const rate=x=>(4.2+(x.id*7%9)/10).toFixed(1);
+const old=x=>x.id%3===0?Math.round(x.p*1.25/10)*10:0;
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.08});
+function grid(){
+ let l=P.filter(x=>(cat==="الكل"||x.c===cat)&&(x.n+nm(x)).toLowerCase().includes(term.toLowerCase())&&(!onlyFav||fav.has(x.id)));
+ if(sort)l.sort((a,b)=>sort==="lo"?a.p-b.p:b.p-a.p);
+ $("#rc").textContent=l.length+" "+tr("items");
+ $("#grid").innerHTML=l.length?l.map((x,i)=>`
+  <article class="card" style="--c:${x.col};--i:${i%6}" data-open="${x.id}">
+   ${old(x)?`<span class="badge">${tr("off")}</span>`:""}
+   <button class="heart ${fav.has(x.id)?"on":""}" data-fav="${x.id}" aria-label="${tr("fav")}">♥</button>
+   <div class="img">${bag(x.t,x.col)}</div>
+   <div class="info"><span class="cat">${cn(x.c)}</span><h3>${nm(x)}</h3><div class="stars">★ ${rate(x)} <span class="cat">(${20+x.id*13%90})</span></div>
+   <div class="price">${fmt(x.p)}${old(x)?`<s class="cat">${fmt(old(x))}</s>`:""}</div>
+   <button class="add" data-id="${x.id}">${tr("add")}</button></div>
+  </article>`).join(""):`<p class="empty">${tr("empty")}</p>`;
+ document.querySelectorAll(".card").forEach(c=>io.observe(c));
+}
+function renderCart(){
+ const ids=Object.keys(cart);let sum=0,cnt=0;
+ $("#items").innerHTML=ids.length?ids.map(id=>{
+  const x=P.find(p=>p.id==id),q=cart[id];sum+=x.p*q;cnt+=q;
+  return `<div class="row"><div class="t"><b>${nm(x)}</b><span class="cat">${fmt(x.p)}</span></div>
+  <div class="qty"><button data-d="1" data-id="${id}" aria-label="زيادة">+</button><span>${q}</span><button data-d="-1" data-id="${id}" aria-label="نقص">−</button></div></div>`;
+ }).join(""):`<p class="empty">${tr("cartEmpty")}</p>`;
+ $("#total").textContent=fmt(sum);$("#cnt").textContent=cnt;
+ const left=1500-sum;$("#shipT").textContent=left>0?tr("shipLeft",fmt(left)):tr("shipFree");$("#shipB").style.width=Math.min(100,sum/15)+"%";
+ const cb=$("#openCart");cb.classList.remove("bump");void cb.offsetWidth;cb.classList.add("bump");save();
+}
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove("on"),1500)}
+function drawer(o){$("#drawer").classList.toggle("open",o);$("#shade").classList.toggle("on",o)}
+
+$("#tabs").onclick=e=>{const b=e.target.closest(".tab");if(b){cat=b.dataset.c;tabs();grid()}};
+$("#q").oninput=e=>{term=e.target.value.trim();grid()};
+$("#grid").onclick=e=>{
+ const h=e.target.closest(".heart");if(h){const id=+h.dataset.fav;fav.has(id)?fav.delete(id):fav.add(id);h.classList.toggle("on");save();$("#fc").textContent=fav.size;if(onlyFav)grid();return}
+ const b=e.target.closest(".add");if(b){add(+b.dataset.id,1);fly(b.closest(".card"));return}
+ const c=e.target.closest(".card");if(c)openModal(+c.dataset.open);
+};
+$("#items").onclick=e=>{const b=e.target.closest("button");if(!b)return;const id=b.dataset.id;cart[id]+=+b.dataset.d;if(cart[id]<=0)delete cart[id];renderCart()};
+$("#openCart").onclick=()=>drawer(true);
+$("#closeCart").onclick=$("#shade").onclick=()=>drawer(false);
+document.addEventListener("keydown",e=>{if(e.key==="Escape")drawer(false)});
+$("#buy").onclick=()=>openCheckout();
+const add=(id,q)=>{cart[id]=(cart[id]||0)+q;renderCart();toast(tr("added"))};
+function fly(card){
+ const s=card.querySelector("svg");if(!s||matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+ const a=s.getBoundingClientRect(),b=$("#openCart").getBoundingClientRect(),c=s.cloneNode(true);
+ Object.assign(c.style,{position:"fixed",left:a.left+"px",top:a.top+"px",width:a.width+"px",zIndex:60,pointerEvents:"none"});
+ document.body.appendChild(c);
+ c.animate([{transform:"translate(0,0) scale(1)",opacity:1},{transform:`translate(${b.left-a.left}px,${b.top-a.top}px) scale(.1)`,opacity:.3}],{duration:700,easing:"cubic-bezier(.5,-.2,.8,.4)"}).onfinish=()=>c.remove();
+}
+function openModal(id){
+ const x=P.find(p=>p.id==id);mq=1;
+ $("#mimg").style.setProperty("--c",x.col);$("#mimg").innerHTML=bag(x.t,x.col);
+ $("#mbody").innerHTML=`<span class="cat">${cn(x.c)}</span><h2>${nm(x)}</h2><div class="price">${fmt(x.p)}${old(x)?`<s class="cat">${fmt(old(x))}</s>`:""}</div><p class="cat">${tr("desc")}</p><div class="qty big"><button data-m="1" aria-label="زيادة">+</button><span id="mqv">1</span><button data-m="-1" aria-label="نقص">−</button></div><button class="buy" id="mbuy" data-id="${id}">${tr("add")}</button>`;
+ $("#modal").hidden=false;
+}
+const closeModal=()=>{$("#modal").hidden=true};
+$("#mx").onclick=closeModal;
+$("#modal").onclick=e=>{if(e.target.id==="modal")closeModal()};
+$("#mbody").onclick=e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.m){mq=Math.max(1,mq+ +b.dataset.m);$("#mqv").textContent=mq}else if(b.id==="mbuy"){add(+b.dataset.id,mq);closeModal();drawer(true)}};
+$("#mimg").onmousemove=e=>{const r=e.currentTarget.getBoundingClientRect(),s=e.currentTarget.querySelector("svg");s.style.transform=`rotateY(${((e.clientX-r.left)/r.width-.5)*30}deg) rotateX(${(.5-(e.clientY-r.top)/r.height)*20}deg)`};
+$("#mimg").onmouseleave=e=>{e.currentTarget.querySelector("svg").style.transform=""};
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal()});
+$("#sort").onchange=e=>{sort=e.target.value;grid()};
+$("#favTog").onclick=e=>{onlyFav=!onlyFav;e.currentTarget.setAttribute("aria-pressed",onlyFav);grid()};
+$("#fc").textContent=fav.size;
+document.querySelectorAll(".rv").forEach(el=>io.observe(el));
+document.querySelectorAll("[data-n]").forEach(el=>new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){o.disconnect();const n=+el.dataset.n,t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/1400);el.textContent=Math.round(n*(1-Math.pow(1-k,3))).toLocaleString(L==="ar"?"ar-EG":"en-US");if(k<1)requestAnimationFrame(f)})(t0)}}).observe(el));
+const root=document.documentElement,tb=$("#theme");
+function setTheme(t){root.dataset.theme=t;tb.textContent=t==="dark"?"☀️":"🌙";tb.setAttribute("aria-label",t==="dark"?tr("day"):tr("night"));try{localStorage.setItem("theme",t)}catch(e){}}
+let st="light";try{st=localStorage.getItem("theme")||"light"}catch(e){}
+setTheme(st);
+tb.onclick=()=>setTheme(root.dataset.theme==="dark"?"light":"dark");
+function applyLang(){
+ const h=document.documentElement;h.lang=L;h.dir=L==="ar"?"rtl":"ltr";
+ document.title=tr("title");
+ $(".mq div").innerHTML=[...tr("mq"),...tr("mq")].map(s=>`<span>${s}</span>`).join("");
+ $("#q").placeholder=tr("search");
+ $(".hero h1").textContent=tr("h1");$(".hero p").textContent=tr("p");$(".cta").textContent=tr("cta");
+ const o=$("#sort").options;o[0].text=tr("s0");o[1].text=tr("s1");o[2].text=tr("s2");
+ $("#favTog").innerHTML=`♥ ${tr("fav")} (<span id="fc">${fav.size}</span>)`;
+ document.querySelectorAll(".stats span").forEach((e,i)=>e.textContent=tr("st")[i]);
+ const fp=document.querySelectorAll("footer p");fp[0].innerHTML=`<b>City Bag</b> — ${tr("f1")}`;fp[1].textContent=tr("f2");
+ $(".dh h2").textContent=tr("cartTitle");$(".tot span").textContent=tr("total");$("#buy").textContent=tr("buy");
+ $("#closeCart").setAttribute("aria-label",tr("close"));
+ $("#lang").textContent=tr("langBtn");
+ $("#openCart").innerHTML=`${tr("cart")} (<span id="cnt">0</span>)`;
+ $("#rvT").textContent=tr("rvT");$("#fqT").textContent=tr("fqT");
+ $("#rvs").innerHTML=tr("rv").map((r,i)=>`<div class="rvc rv" style="--i:${i}"><span class="stars">★★★★★</span><p>${r.t}</p><b>${r.n}</b></div>`).join("");
+ $("#fqs").innerHTML=tr("fq").map(f=>`<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join("");
+ $("#wa").href="https://wa.me/"+WHATSAPP;
+ document.querySelectorAll(".rv:not(.in)").forEach(el=>io.observe(el));
+ setTheme(root.dataset.theme||"light");
+ tabs();grid();renderCart();
+}
+$("#lang").onclick=()=>{L=L==="ar"?"en":"ar";try{localStorage.setItem("lang",L)}catch(e){}applyLang()};
+applyLang();
+const GOV={ar:"القاهرة,الجيزة,الإسكندرية,القليوبية,الشرقية,الدقهلية,الغربية,المنوفية,البحيرة,كفر الشيخ,دمياط,بورسعيد,الإسماعيلية,السويس,شمال سيناء,جنوب سيناء,الفيوم,بني سويف,المنيا,أسيوط,سوهاج,قنا,الأقصر,أسوان,البحر الأحمر,الوادي الجديد,مطروح".split(","),en:"Cairo,Giza,Alexandria,Qalyubia,Sharqia,Dakahlia,Gharbia,Monufia,Beheira,Kafr El Sheikh,Damietta,Port Said,Ismailia,Suez,North Sinai,South Sinai,Faiyum,Beni Suef,Minya,Asyut,Sohag,Qena,Luxor,Aswan,Red Sea,New Valley,Matrouh".split(",")};
+let lastWA="";
+function openCheckout(){
+ if(!Object.keys(cart).length){toast(tr("empty0"));return}
+ drawer(false);renderCO();$("#co").hidden=false;
+}
+function renderCO(){
+ let s=0;
+ const rows=Object.keys(cart).map(id=>{const x=P.find(p=>p.id==id);s+=x.p*cart[id];return `<div class="cos"><span>${nm(x)} × ${cart[id]}</span><b>${fmt(x.p*cart[id])}</b></div>`}).join("");
+ $("#cof").innerHTML=`<h2>${tr("coT")}</h2>
+ <label>${tr("coName")}<input name="n" required autocomplete="name"></label>
+ <label>${tr("coPhone")}<input name="p" type="tel" inputmode="numeric" required autocomplete="tel" placeholder="01XXXXXXXXX"></label>
+ <label>${tr("coGov")}<select name="g">${GOV[L].map(g=>`<option>${g}</option>`).join("")}</select></label>
+ <label>${tr("coAddr")}<textarea name="a" rows="2" required></textarea></label>
+ <label>${tr("coNote")}<input name="o"></label>
+ <div class="cosum">${rows}<div class="cos"><span>${tr("coShip")}</span><b>${s>=1500?tr("shipFreeS"):tr("shipTbd")}</b></div><div class="cos tot2"><span>${tr("total")}</span><b>${fmt(s)}</b></div></div>
+ <p class="cat">${tr("coPay")}</p><p class="err" id="coerr" role="alert"></p>
+ <button class="buy" type="submit">${tr("coSub")}</button>`;
+}
+$("#cof").onsubmit=e=>{
+ e.preventDefault();
+ const d=Object.fromEntries(new FormData(e.target));
+ const ph=d.p.replace(/[\s-]/g,"").replace(/[٠-٩]/g,c=>"٠١٢٣٤٥٦٧٨٩".indexOf(c));
+ if(!d.n.trim()||!d.a.trim()||!/^01[0125]\d{8}$/.test(ph)){$("#coerr").textContent=!/^01[0125]\d{8}$/.test(ph)?tr("coBad"):"*";return}
+ const oid="CB-"+Date.now().toString(36).slice(-5).toUpperCase();
+ let s=0;
+ const lines=Object.keys(cart).map(id=>{const x=P.find(p=>p.id==id);s+=x.p*cart[id];return `• ${nm(x)} × ${cart[id]} = ${fmt(x.p*cart[id])}`});
+ const msg=[tr("order")+" #"+oid,...lines,tr("total")+": "+fmt(s),tr("coName")+": "+d.n,tr("coPhone")+": "+ph,tr("coGov")+": "+d.g,tr("coAddr")+": "+d.a,d.o?tr("coNote")+": "+d.o:""].filter(Boolean).join("\n");
+ lastWA="https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(msg);
+ if(ORDER_ENDPOINT){try{fetch(ORDER_ENDPOINT,{method:"POST",mode:"no-cors",body:JSON.stringify({id:oid,customer:{name:d.n,phone:ph,governorate:d.g,address:d.a,notes:d.o},items:cart,total:s})}).catch(()=>{})}catch(err){}}
+ window.open(lastWA,"_blank");
+ cart={};renderCart();
+ $("#cof").innerHTML=`<h2>✅ ${tr("doneT")}</h2><p>${tr("doneP")}</p><p class="oid">#${oid}</p><a class="buy" href="${lastWA}" target="_blank" rel="noopener">${tr("doneBtn")}</a>`;
+};
+$("#cox").onclick=()=>{$("#co").hidden=true};
+$("#co").onclick=e=>{if(e.target.id==="co")$("#co").hidden=true};
+document.addEventListener("keydown",e=>{if(e.key==="Escape")$("#co").hidden=true});
+$("#heroArt").innerHTML=bag("back","#fff");
+tabs();grid();renderCart();
+</script>
+</body>
+</html>
